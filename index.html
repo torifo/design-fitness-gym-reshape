@@ -4,34 +4,65 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FORGE STUDIO — 静かに、確実に、鍛え直す。</title>
-  <meta name="description" content="FORGE STUDIO は 25–45 歳のための premium personal training boutique。煽りではなく、体組成 metric の透明な開示で 3〜6 ヶ月の transformation を証明する。" />
+  <meta name="description" content="FORGE STUDIOは、25〜45歳のためのパーソナルジム。煽りではなく、体組成の数値をそのまま開示することで、3〜6ヶ月の体の変化を証明します。" />
+  <meta name="theme-color" content="#f4f1ec" />
+  <link rel="canonical" href="https://design.fitness-gym-reshape.riumu.net/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c2410c' d='M0 0h32L0 32z'/%3E%3Cpath fill='%230e0e10' d='M32 0v32H0z'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FORGE STUDIO — 静かに、確実に、鍛え直す。" />
+  <meta property="og:description" content="FORGE STUDIOは、25〜45歳のためのパーソナルジム。煽りではなく、体組成の数値をそのまま開示することで、3〜6ヶ月の体の変化を証明します。" />
+  <meta property="og:url" content="https://design.fitness-gym-reshape.riumu.net/" />
+  <meta property="og:image" content="https://design.fitness-gym-reshape.riumu.net/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="生成りの地に「静かに、確実に、鍛え直す。12週間。」の見出し。右に、手前のロープにだけ焦点が合った白黒の写真" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Fraunces:wght@300;400;500;600&family=Shippori+Mincho+B1:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- 字体の返事を待たずに描き始める -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300..500&family=Inter+Tight:wght@400..600&family=JetBrains+Mono:wght@300..600&family=Noto+Sans+JP:wght@400..600&family=Shippori+Mincho+B1&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300..500&family=Inter+Tight:wght@400..600&family=JetBrains+Mono:wght@300..600&family=Noto+Sans+JP:wght@400..600&family=Shippori+Mincho+B1&display=swap"></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+      /* 色。橙は 3 段：生成りの上の文字と塗り／黒の上の文字と線／触れたときの塗り */
       --bg: #f4f1ec;
       --fg: #0e0e10;
       --muted: #6b6864;
       --line: #cfc9c0;
       --accent: #c2410c;
       --accent-hi: #ea580c;
+      --accent-lo: #9a3412;
       --metric: #1a1a1d;
-      --font-sans: 'Inter Tight', 'Noto Sans JP', sans-serif;
-      --font-serif: 'Fraunces', 'Shippori Mincho B1', serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ash: rgba(255, 255, 255, .68);
+      --line-dark: rgba(255, 255, 255, .16);
+
+      --font-sans: 'Inter Tight', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      --font-serif: 'Fraunces', 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans JP', 'Hiragino Sans', monospace;
+
       --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+
+      /* 間合い。左右の余白 --edge は、帯・節・足元のどれでも同じ線にそろう */
       --maxw: 1240px;
+      --pad: clamp(1.2rem, 4vw, 3rem);
+      --edge: max(var(--pad), calc(50% - var(--maxw) / 2 + var(--pad)));
+      --sec: 3.5rem;
+      --head: 4rem;
     }
+    @media (min-width: 769px) { :root { --sec: 5.5rem; } }
+    @media (min-width: 1024px) { :root { --head: 5rem; } }
 
     html {
-      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--head) + 8px);
+      interpolate-size: allow-keywords;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
     }
-    [id] { scroll-margin-top: 5rem; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
     body {
       background: var(--bg);
@@ -40,161 +71,269 @@
       font-weight: 400;
       line-height: 1.65;
       letter-spacing: .005em;
-      word-break: auto-phrase;
-      overflow-wrap: anywhere;
-      overflow-x: hidden;
+      line-break: strict;
+      word-break: normal;
+      overflow-wrap: break-word;
+      text-autospace: normal;
     }
 
-    :where(h1, h2, h3, h4, [class*="title"], [class*="head"]) { text-wrap: balance; }
-    :where(p, li, dd) { text-wrap: pretty; }
+    :where(h1, h2, h3) { text-wrap: balance; text-autospace: no-autospace; }
+    /* 本文は、文節の切れ目に置いた <wbr> と句読点のあとでだけ折れる */
+    :where(p, li, dd, .faq-q-text) { word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+    /* 語のまとまり。折れるときは、この切れ目で折れる */
+    .ph { display: inline-block; }
+    .nb { white-space: nowrap; }
 
     .num,
-    .metric-value,
-    .price-num,
-    time,
-    .stat-num {
+    time {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum" 1, "lnum" 1;
     }
 
     a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; height: auto; }
+    ul { list-style: none; }
+    img { display: block; width: 100%; height: auto; }
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
     :focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: 4px;
-      border-radius: 1px;
+      outline-offset: 3px;
+      border-radius: 2px;
     }
+    :is(.metric-section, .final-cta, #site-menu:popover-open) :focus-visible { outline-color: var(--accent-hi); }
+
+    .skip {
+      position: fixed;
+      top: 0;
+      left: var(--pad);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 1.4rem;
+      background: var(--fg);
+      color: var(--bg);
+      font-weight: 600;
+      translate: 0 -110%;
+      transition: translate .2s var(--ease-out);
+    }
+    .skip:focus { translate: 0 8px; }
+
+    /* ───────── ボタン（標準 16px／高さ 52px、小 14px／高さ 46px） ───────── */
+    .btn {
+      --fill: var(--accent-lo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      min-height: 52px;
+      padding: .5rem 1.6rem;
+      background: linear-gradient(var(--fill), var(--fill)) 0 0 / 0 100% no-repeat var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      letter-spacing: .06em;
+      white-space: nowrap;
+      transition: background-size .3s var(--ease-out), color .2s, border-color .2s, scale .2s var(--ease-out);
+    }
+    .btn-ghost {
+      --fill: var(--fg);
+      background-color: transparent;
+      border-color: currentColor;
+      color: var(--fg);
+    }
+    .btn-sm { min-height: 46px; padding-inline: 1.1rem; font-size: .875rem; }
+    .btn .arrow { transition: translate .25s var(--ease-out); }
+    @media (hover: hover) {
+      .btn:hover { background-size: 100% 100%; border-color: var(--fill); }
+      .btn-ghost:hover { color: var(--bg); }
+      .btn:hover .arrow { translate: 4px 0; }
+    }
+    .btn:active { scale: .97; background-size: 100% 100%; transition-duration: .08s; }
+    .btn-ghost:active { color: var(--bg); }
 
     /* ───────── HEADER ───────── */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(244, 241, 236, 0.88);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      min-height: var(--head);
+      padding-inline: var(--edge);
+      background: rgba(244, 241, 236, .95);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
-      padding: 1rem clamp(1.2rem, 4vw, 3rem);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: .6rem;
+      gap: .5rem;
+      min-height: 46px;
       font-family: var(--font-serif);
       font-weight: 500;
-      font-size: 1.05rem;
-      letter-spacing: .26em;
+      font-size: clamp(.875rem, 4.2vw, 1.05rem);
+      letter-spacing: .04em;
       white-space: nowrap;
+      transition: opacity .2s, scale .2s var(--ease-out);
     }
+    .brand:active { scale: .98; transition-duration: .08s; }
+    @media (hover: hover) { .brand:hover { opacity: .7; } }
     .brand-mark {
-      display: inline-block;
-      width: 1.1rem;
-      height: 1.1rem;
-      background:
-        linear-gradient(135deg, var(--accent) 0 50%, var(--fg) 50% 100%);
+      width: 1rem;
+      height: 1rem;
+      background: linear-gradient(135deg, var(--accent) 0 50%, var(--fg) 50% 100%);
       border-radius: 1px;
     }
-    nav.top ul {
-      list-style: none;
-      display: flex;
-      gap: clamp(1rem, 2.4vw, 2.2rem);
-      font-size: .78rem;
-      letter-spacing: .22em;
-      font-weight: 500;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    nav.top a { position: relative; padding: .25rem 0; transition: color .25s var(--ease); }
-    nav.top a:hover { color: var(--fg); }
-    nav.top a::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: -2px;
-      height: 1px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform .35s var(--ease);
-    }
-    nav.top a:hover::after { transform: scaleX(1); transform-origin: left; }
-
-    .btn {
+    .site-nav { margin-left: auto; }
+    .menu-btn {
       display: inline-flex;
       align-items: center;
-      gap: .6rem;
-      padding: .9rem 1.4rem;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      font-size: .82rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
+      gap: .4rem;
+      min-height: 46px;
+      padding-inline: .4rem;
       border-radius: 2px;
+      font-weight: 600;
+      font-size: .875rem;
+      line-height: 1;
       white-space: nowrap;
-      transition: background .25s var(--ease), transform .25s var(--ease);
+      transition: color .2s, scale .2s var(--ease-out);
     }
-    .btn:hover { background: var(--accent-hi); transform: translateY(-1px); }
-    .btn .arrow { transition: transform .25s var(--ease); }
-    .btn:hover .arrow { transform: translateX(4px); }
-    .btn .short-label { display: none; }
-    .btn-ghost {
-      background: transparent;
-      color: var(--fg);
-      border: 1px solid var(--fg);
+    .menu-btn:active { scale: .97; transition-duration: .08s; }
+    @media (hover: hover) { .menu-btn:hover { color: var(--accent); } }
+    .menu-btn svg { overflow: visible; }
+    .menu-btn path {
+      stroke: currentColor;
+      stroke-width: 1.5;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: translate .28s var(--ease-out), rotate .28s var(--ease-out);
     }
-    .btn-ghost:hover { background: var(--fg); color: var(--bg); transform: translateY(-1px); }
-
-    .header-cta { display: inline-flex; align-items: center; gap: 1rem; }
+    .site-nav:has(:popover-open) path:first-child { translate: 0 4px; rotate: 45deg; }
+    .site-nav:has(:popover-open) path:last-child { translate: 0 -4px; rotate: -45deg; }
     .header-phone {
       display: none;
-      font-family: var(--font-mono);
-      font-size: .78rem;
-      letter-spacing: .12em;
+      font-size: .8125rem;
+      letter-spacing: .08em;
       color: var(--muted);
-      font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      word-break: keep-all;
-      overflow-wrap: normal;
-      flex: 0 0 auto;
-    }
-    @media (min-width: 1121px) {
-      .header-phone { display: inline; }
     }
 
+    /* 開くメニュー：体組成モニタの画面と同じ、黒地に破線の行 */
+    #site-menu {
+      position: fixed;
+      inset: var(--head) 0 auto;
+      width: 100%;
+      max-height: calc(100dvh - var(--head));
+      padding: .3rem var(--pad) .8rem;
+      overflow: auto;
+      overscroll-behavior: contain;
+      border: 0;
+      border-top: 2px solid var(--accent-hi);
+      background: var(--fg);
+      color: #fff;
+      opacity: 0;
+      translate: 0 -10px;
+      transition: opacity .28s var(--ease-out), translate .28s var(--ease-out), display .28s allow-discrete, overlay .28s allow-discrete;
+    }
+    #site-menu:popover-open { opacity: 1; translate: 0 0; }
+    @starting-style { #site-menu:popover-open { opacity: 0; translate: 0 -10px; } }
+    #site-menu li + li { border-top: 1px dashed var(--line-dark); }
+    #site-menu a {
+      position: relative;
+      display: grid;
+      grid-template-columns: 2.6rem 1fr auto;
+      align-items: center;
+      min-height: 52px;
+      font-weight: 500;
+      font-size: .9375rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: color .2s, translate .2s var(--ease-out);
+    }
+    #site-menu .no { font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0; color: var(--accent-hi); }
+    #site-menu small { font-size: .875rem; letter-spacing: .04em; color: var(--ash); }
+    #site-menu a:active { translate: 4px 0; transition-duration: .08s; }
+
+    @media (max-width: 768px) {
+      .header-cta .lg, .header-cta .arrow { display: none; }
+      .header-cta .btn { padding-inline: .8rem; }
+    }
+    @media (max-width: 345px) {
+      .brand-mark { display: none; }
+      .header-cta .btn { padding-inline: .6rem; }
+    }
+    @media (min-width: 769px) {
+      header { gap: 1.2rem; }
+      .brand { letter-spacing: .2em; }
+    }
+    @media (min-width: 1024px) {
+      .menu-btn { display: none; }
+      .site-nav { margin-inline: auto; }
+      #site-menu {
+        position: static;
+        display: flex;
+        gap: clamp(1.2rem, 2.3vw, 2.2rem);
+        width: auto;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        background: none;
+        color: var(--muted);
+        opacity: 1;
+        translate: none;
+        transition: none;
+      }
+      #site-menu li + li { border: 0; }
+      #site-menu :is(.no, small) { display: none; }
+      #site-menu a { display: flex; min-height: 46px; font-size: .8125rem; letter-spacing: .2em; }
+      #site-menu a::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 9px;
+        height: 1px;
+        background: var(--accent);
+        scale: 0 1;
+        transform-origin: right;
+        transition: scale .3s var(--ease-out);
+      }
+      #site-menu a:is(:hover, :active) { color: var(--fg); translate: none; }
+      #site-menu a:is(:hover, :active)::after { scale: 1 1; transform-origin: left; }
+    }
+    @media (min-width: 1200px) { .header-phone { display: inline; } }
+    .header-cta { display: inline-flex; align-items: center; gap: 1.2rem; }
+
     /* ───────── HERO ───────── */
+    section { padding: var(--sec) var(--edge); }
     .hero {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: clamp(3.5rem, 8vw, 7rem) clamp(1.2rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
       display: grid;
       grid-template-columns: 1.15fr .85fr;
       gap: clamp(2rem, 5vw, 4.5rem);
       align-items: end;
-      position: relative;
     }
     .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
+      display: flex;
       gap: .8rem;
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .28em;
+      font-size: .75rem;
+      letter-spacing: .2em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 1.6rem;
     }
     .hero-eyebrow::before {
       content: "";
+      flex: none;
       width: 1.8rem;
       height: 1px;
-      background: var(--accent);
+      margin-top: .8em;
+      background: currentColor;
     }
     .hero h1 {
       font-family: var(--font-serif);
@@ -202,103 +341,72 @@
       font-size: clamp(2.6rem, 7.4vw, 6rem);
       line-height: 1.02;
       letter-spacing: -.015em;
-      color: var(--fg);
     }
     .hero h1 .serif-it {
       font-style: italic;
       font-weight: 300;
       color: var(--muted);
     }
-    .hero h1 .accent {
-      color: var(--accent);
-      font-style: normal;
-    }
+    .hero h1 .accent { color: var(--accent); }
     .hero-lead {
       max-width: 32em;
       margin-top: 1.8rem;
       color: var(--muted);
-      font-size: clamp(.95rem, 1.15vw, 1.05rem);
+      font-size: clamp(1rem, 1.15vw, 1.05rem);
       line-height: 1.85;
     }
     .hero-actions {
-      margin-top: 2.4rem;
+      margin-top: 2.2rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: .8rem 1rem;
     }
     .hero-fineprint {
       margin-top: 1.4rem;
-      font-size: .74rem;
+      font-size: .75rem;
       letter-spacing: .14em;
-      text-transform: uppercase;
       color: var(--muted);
-      font-family: var(--font-mono);
     }
 
     .hero-figure {
+      container-type: inline-size;
       position: relative;
-      aspect-ratio: 3 / 4;
       overflow: hidden;
       background: var(--metric);
-      border: 1px solid var(--line);
     }
     .hero-figure img {
-      width: 100%;
-      height: 100%;
+      aspect-ratio: 3 / 4;
       object-fit: cover;
       filter: grayscale(1) contrast(1.05);
-      opacity: .88;
-      transition: transform 1.2s var(--ease), opacity .8s var(--ease);
-    }
-    .hero-figure:hover img { transform: scale(1.04); opacity: 1; }
-    .hero-figure img.is-fallback {
-      object-fit: cover;
-      filter: grayscale(1) contrast(1.12);
       opacity: .92;
     }
-    .hero-figure-stamp {
+    .hero-figure img.is-fallback { filter: grayscale(1) contrast(1.12); }
+    /* 札は写真の足元に並べ、人の顔にかからないようにする */
+    .hero-figure figcaption {
       position: absolute;
-      left: 0;
-      bottom: 0;
-      padding: .9rem 1.1rem;
-      background: var(--accent);
+      inset: auto 0 0;
+      display: flex;
       color: #fff;
-      font-family: var(--font-mono);
-      font-size: .68rem;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-    }
-    .hero-figure-stat {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      padding: .8rem 1rem;
-      background: rgba(14, 14, 16, .78);
-      backdrop-filter: blur(4px);
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .1em;
+      font-size: .75rem;
       line-height: 1.5;
-      border-left: 2px solid var(--accent);
     }
-    .hero-figure-stat strong {
-      display: block;
-      font-size: 1.1rem;
-      font-weight: 500;
-      letter-spacing: .04em;
+    .hero-figure figcaption > span { display: flex; align-items: center; min-height: 3.6rem; padding: .5rem 1rem; }
+    .hero-figure-stamp { background: var(--accent); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .hero-figure-stat { flex: 1; gap: .8rem; background: var(--fg); word-break: keep-all; }
+    .hero-figure-stat strong { font-size: 1.4rem; font-weight: 500; line-height: 1; }
+    .hero-figure-stat small { font-size: .6em; }
+    @container (max-width: 315px) {
+      .hero-figure figcaption { flex-direction: column; }
+      .hero-figure figcaption > span { min-height: 0; padding: .4rem .9rem; }
     }
 
     /* ───────── SECTION COMMON ───────── */
-    section { max-width: var(--maxw); margin: 0 auto; padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1.2rem, 4vw, 3rem); }
-    .section-full { max-width: none; padding-inline: 0; }
-
     .section-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 2rem;
-      margin-bottom: clamp(2rem, 4vw, 3.5rem);
+      margin-bottom: clamp(2rem, 4vw, 3rem);
       padding-bottom: 1.4rem;
       border-bottom: 1px solid var(--line);
     }
@@ -307,12 +415,11 @@
       font-weight: 400;
       font-size: clamp(1.8rem, 3vw, 2.4rem);
       letter-spacing: -.01em;
-      line-height: 1.15;
+      line-height: 1.25;
     }
     .section-no {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .32em;
+      font-size: .75rem;
+      letter-spacing: .24em;
       color: var(--muted);
       text-transform: uppercase;
       white-space: nowrap;
@@ -322,43 +429,22 @@
     .metric-section {
       background: var(--metric);
       color: #fff;
-      padding-block: clamp(4.5rem, 8vw, 7rem);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
     }
-    .metric-inner {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding-inline: clamp(1.2rem, 4vw, 3rem);
-    }
-    .metric-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 2rem;
-      margin-bottom: 2.5rem;
-      padding-bottom: 1.4rem;
-      border-bottom: 1px solid rgba(255,255,255,.12);
-    }
-    .metric-head h2 {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(1.8rem, 3vw, 2.4rem);
-      line-height: 1.15;
-    }
-    .metric-head .section-no { color: rgba(255,255,255,.5); }
+    .metric-section .section-head { border-color: var(--line-dark); }
+    .metric-section .section-no { color: var(--ash); }
     .metric-sub {
-      max-width: 40em;
-      color: rgba(255,255,255,.62);
-      font-size: .95rem;
-      margin-bottom: 3rem;
+      max-width: 38em;
+      color: var(--ash);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
     }
     .metric-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 1px;
-      background: rgba(255,255,255,.1);
-      border: 1px solid rgba(255,255,255,.1);
+      background: var(--line-dark);
+      border: 1px solid var(--line-dark);
     }
     .metric-cell {
       background: var(--metric);
@@ -368,79 +454,114 @@
       gap: .8rem;
     }
     .metric-label {
-      font-family: var(--font-mono);
-      font-size: .7rem;
-      letter-spacing: .22em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0 1rem;
+      font-size: .75rem;
+      letter-spacing: .16em;
       text-transform: uppercase;
-      color: rgba(255,255,255,.55);
+      color: var(--ash);
     }
+    .metric-label small { font-family: var(--font-sans); font-size: .8125rem; letter-spacing: .04em; }
     .metric-value {
       font-size: clamp(2rem, 3.6vw, 2.8rem);
-      font-weight: 400;
       letter-spacing: -.02em;
       line-height: 1;
-      color: #fff;
-    }
-    .metric-value .delta {
-      color: var(--accent-hi);
-      font-size: .55em;
-      margin-left: .2em;
-      vertical-align: .15em;
+      white-space: nowrap;
     }
     .metric-value .unit {
-      color: rgba(255,255,255,.45);
+      color: var(--ash);
       font-size: .42em;
       margin-left: .15em;
       font-weight: 300;
     }
-    .metric-meta {
-      font-family: var(--font-mono);
-      font-size: .68rem;
-      color: rgba(255,255,255,.5);
-      letter-spacing: .08em;
-    }
+    .metric-meta { font-size: .75rem; color: var(--ash); letter-spacing: 0; }
 
+    /* 12 週間の進み方。4 回の測定が左から順に満ち、同じ週まで線が伸びる（--lv は満ちた数） */
     .monitor {
-      margin-top: 3rem;
-      padding: 1.6rem;
+      --lv: 4;
+      --heat: color-mix(in oklab, #b03a0e, var(--accent-hi) calc(max(0, var(--lv) - 1) * 33.3%));
+      margin-top: 2.5rem;
+      padding: clamp(1.2rem, 2.4vw, 1.8rem);
       background: #0a0a0c;
-      border: 1px solid rgba(255,255,255,.12);
+      border: 1px solid var(--line-dark);
       display: grid;
       grid-template-columns: 1.4fr 1fr;
-      gap: 1.6rem;
+      gap: 1.6rem clamp(1.6rem, 4vw, 3rem);
     }
     .monitor-title {
-      font-family: var(--font-mono);
-      font-size: .7rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--accent-hi);
-      margin-bottom: 1rem;
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: .6rem;
+      margin-bottom: 1rem;
+      font-size: .75rem;
+      letter-spacing: .08em;
+      color: var(--accent-hi);
     }
     .monitor-title::before {
       content: "";
+      flex: none;
       width: .5rem;
       height: .5rem;
-      background: var(--accent-hi);
+      background: currentColor;
       border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent-hi);
-      animation: pulse 2s var(--ease) infinite;
+      box-shadow: 0 0 8px currentColor;
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: .4; }
+    .plot { position: relative; height: 200px; }
+    .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .plot path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .plot-lines {
+      clip-path: inset(-10px calc(100% - (var(--lv) - .5) * 25% - 4.5px) -10px 0);
+      transition: clip-path .77s cubic-bezier(.3, .4, .5, 1);
     }
-    .monitor-chart {
-      width: 100%;
-      height: 200px;
-    }
-    .monitor-readout {
+    .plot-label { position: absolute; font-size: .75rem; line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
+    .plot-label.fat { left: 0; top: 4%; color: var(--accent-hi); }
+    .plot-label.lean { right: 0; top: 20%; color: var(--ash); }
+    .weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: .2rem; }
+    .weeks button {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 46px;
+      padding-bottom: .5rem;
+      border-radius: 2px;
       font-family: var(--font-mono);
-      font-size: .8rem;
-      color: rgba(255,255,255,.7);
+      font-weight: 600;
+      font-size: .875rem;
+      line-height: 1;
+      color: var(--ash);
+      transition: color .25s, scale .2s var(--ease-out);
+    }
+    .weeks button::before,
+    .weeks button::after {
+      content: "";
+      position: absolute;
+      inset: 9px 0 auto;
+      height: 6px;
+      border-radius: 1px;
+      background: rgba(255, 255, 255, .18);
+      transition: background-color .3s;
+    }
+    .weeks button::after {
+      background: var(--heat);
+      scale: 0 1;
+      transform-origin: left;
+      transition: scale .35s var(--ease-out) calc(var(--d, 0) * 140ms), background-color .3s;
+    }
+    .weeks button[data-on]::after { scale: 1 1; }
+    .weeks button[aria-pressed="true"] { color: #fff; }
+    .weeks button:active { scale: .97; transition-duration: .08s; }
+    @media (hover: hover) {
+      .weeks button:hover { color: #fff; }
+      .weeks button:hover::before { background: rgba(255, 255, 255, .36); }
+    }
+    .weeks-note { margin-top: .4rem; font-size: .8125rem; color: var(--ash); }
+
+    .monitor-readout {
+      font-size: .875rem;
       display: flex;
       flex-direction: column;
       gap: .8rem;
@@ -451,20 +572,16 @@
       justify-content: space-between;
       gap: 1rem;
       padding-bottom: .6rem;
-      border-bottom: 1px dashed rgba(255,255,255,.12);
+      border-bottom: 1px dashed var(--line-dark);
     }
-    .monitor-readout .row span:last-child {
-      color: #fff;
-      font-feature-settings: "tnum" 1;
-    }
-    .monitor-readout .row .pos { color: var(--accent-hi); }
+    .monitor-readout .row > :first-child { color: var(--ash); }
+    .monitor-readout :is(.pos, .status) { color: var(--accent-hi); }
+    .monitor-readout .pos { margin-left: .6em; }
 
     .metric-footnote {
-      margin-top: 2rem;
-      font-size: .78rem;
-      color: rgba(255,255,255,.5);
-      font-family: var(--font-mono);
-      letter-spacing: .04em;
+      margin-top: 1.6rem;
+      font-size: .8125rem;
+      color: var(--ash);
     }
 
     /* ───────── PROGRAMS ───────── */
@@ -477,51 +594,50 @@
     }
     .program {
       background: var(--bg);
-      padding: clamp(1.8rem, 2.8vw, 2.4rem);
+      padding: clamp(1.6rem, 2.8vw, 2.4rem);
       display: flex;
       flex-direction: column;
       gap: 1.2rem;
-      transition: background .3s var(--ease);
     }
-    .program:hover { background: #ede9e0; }
+    @media (min-width: 769px) {
+      .programs { grid-template-rows: repeat(3, auto) 1fr auto; }
+      .program { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+    }
     .program.featured { background: var(--fg); color: var(--bg); }
-    .program.featured:hover { background: #1a1a1d; }
-    .program.featured .program-label,
-    .program.featured .program-meta { color: rgba(255,255,255,.55); }
-    .program.featured .program-list li::before { background: var(--accent); }
     .program-label {
-      font-family: var(--font-mono);
-      font-size: .7rem;
-      letter-spacing: .22em;
+      font-size: .75rem;
+      letter-spacing: .16em;
       text-transform: uppercase;
       color: var(--muted);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      align-content: flex-start;
       justify-content: space-between;
-      gap: 1rem;
+      gap: .4rem 1rem;
+      line-height: 1.6rem;
     }
+    .program.featured :is(.program-label, .unit, small, .program-monthly) { color: var(--ash); }
     .program-badge {
-      padding: .2rem .55rem;
+      padding-inline: .55rem;
       background: var(--accent);
       color: #fff;
-      font-size: .62rem;
-      letter-spacing: .2em;
+      letter-spacing: .08em;
       border-radius: 1px;
     }
     .program h3 {
       font-family: var(--font-serif);
       font-weight: 400;
       font-size: 1.7rem;
-      line-height: 1.15;
+      line-height: 1.25;
       letter-spacing: -.005em;
     }
+    .program h3 .ph { display: block; }
     .program-duration {
-      font-family: var(--font-mono);
       font-size: 2.4rem;
       font-weight: 300;
       letter-spacing: -.01em;
       line-height: 1;
-      font-variant-numeric: tabular-nums;
     }
     .program-duration .unit {
       font-size: .42em;
@@ -530,18 +646,16 @@
       letter-spacing: .15em;
       text-transform: uppercase;
     }
-    .program.featured .program-duration .unit { color: rgba(255,255,255,.5); }
     .program-list {
-      list-style: none;
       display: flex;
       flex-direction: column;
       gap: .55rem;
-      font-size: .9rem;
-      line-height: 1.55;
+      font-size: .9375rem;
+      line-height: 1.6;
       padding-top: 1.2rem;
       border-top: 1px solid var(--line);
     }
-    .program.featured .program-list { border-color: rgba(255,255,255,.18); }
+    .program.featured :is(.program-list, .program-price) { border-color: var(--line-dark); }
     .program-list li {
       position: relative;
       padding-left: 1.2rem;
@@ -550,7 +664,7 @@
       content: "";
       position: absolute;
       left: 0;
-      top: .65em;
+      top: .8em;
       width: .5rem;
       height: 1px;
       background: var(--accent);
@@ -560,13 +674,11 @@
       padding-top: 1.4rem;
       border-top: 1px solid var(--line);
     }
-    .program.featured .program-price { border-color: rgba(255,255,255,.18); }
     .program-total {
-      font-family: var(--font-mono);
       font-size: 1.7rem;
       font-weight: 500;
       letter-spacing: -.01em;
-      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
       white-space: nowrap;
     }
     .program-total small {
@@ -575,27 +687,25 @@
       font-weight: 400;
       margin-right: .15em;
     }
-    .program.featured .program-total small { color: rgba(255,255,255,.55); }
     .program-monthly {
-      font-family: var(--font-mono);
-      font-size: .78rem;
+      font-size: .8125rem;
       color: var(--muted);
       margin-top: .35rem;
-      font-variant-numeric: tabular-nums;
     }
-    .program.featured .program-monthly { color: rgba(255,255,255,.6); }
 
-    .programs-cta {
+    .programs-end {
       margin-top: 2.4rem;
       display: flex;
       align-items: center;
-      gap: 1.6rem;
+      justify-content: space-between;
+      gap: 1.6rem 2.4rem;
       flex-wrap: wrap;
     }
-    .programs-cta p {
-      max-width: 28em;
+    .programs-end p {
+      flex: 0 1 34em;
       color: var(--muted);
-      font-size: .9rem;
+      font-size: .9375rem;
+      line-height: 1.8;
     }
 
     /* ───────── TRAINERS ───────── */
@@ -604,136 +714,107 @@
       grid-template-columns: repeat(3, 1fr);
       gap: clamp(1.5rem, 2.4vw, 2rem);
     }
-    .trainer {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
     .trainer-img {
-      aspect-ratio: 4 / 5;
+      position: relative;
       overflow: hidden;
       background: var(--metric);
-      border: 1px solid var(--line);
-      position: relative;
     }
     .trainer-img img {
-      width: 100%; height: 100%;
+      aspect-ratio: 4 / 5;
       object-fit: cover;
       filter: grayscale(1) contrast(1.04);
-      transition: transform .8s var(--ease), filter .8s var(--ease);
-    }
-    .trainer:hover .trainer-img img {
-      transform: scale(1.03);
-      filter: grayscale(.85) contrast(1.06);
-    }
-    .trainer-img::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 55%, rgba(14,14,16,.45));
-      pointer-events: none;
     }
     .trainer-no {
       position: absolute;
-      top: 1rem;
-      left: 1rem;
-      font-family: var(--font-mono);
-      font-size: .68rem;
-      letter-spacing: .22em;
+      inset: auto auto 0 0;
+      padding: .45rem .8rem;
+      background: var(--fg);
       color: #fff;
-      z-index: 1;
+      font-size: .75rem;
+      line-height: 1.4;
+      letter-spacing: .12em;
+    }
+    .trainer-body {
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+      padding-top: 1.1rem;
     }
     .trainer-name {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       line-height: 1.2;
     }
     .trainer-name .en {
       display: block;
-      font-family: var(--font-mono);
-      font-size: .7rem;
-      letter-spacing: .2em;
+      font-size: .75rem;
+      letter-spacing: .16em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-top: .35rem;
-      font-weight: 400;
+      margin-top: .4rem;
     }
     .trainer-role {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .15em;
+      font-size: .75rem;
+      letter-spacing: .1em;
       text-transform: uppercase;
       color: var(--accent);
     }
     .trainer-bio {
-      font-size: .88rem;
+      font-size: .9375rem;
       color: var(--muted);
-      line-height: 1.7;
+      line-height: 1.8;
     }
     .trainer-tags {
-      list-style: none;
       display: flex;
       flex-wrap: wrap;
       gap: .4rem;
-      margin-top: .4rem;
     }
     .trainer-tags li {
-      font-family: var(--font-mono);
-      font-size: .68rem;
-      letter-spacing: .1em;
+      font-size: .75rem;
+      letter-spacing: .06em;
       padding: .3rem .65rem;
       border: 1px solid var(--line);
       color: var(--muted);
     }
 
     /* ───────── PHILOSOPHY ───────── */
-    .philosophy {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: clamp(4.5rem, 8vw, 7rem) clamp(1.2rem, 4vw, 3rem);
-      text-align: center;
-    }
+    .philosophy { text-align: center; }
     .philosophy blockquote {
       font-family: var(--font-serif);
       font-weight: 300;
       font-style: italic;
-      font-size: clamp(1.6rem, 3.4vw, 2.6rem);
-      line-height: 1.4;
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+      line-height: 1.5;
       letter-spacing: -.005em;
+      text-wrap: balance;
     }
     .philosophy blockquote .accent { color: var(--accent); font-style: normal; }
     .philosophy cite {
       display: block;
       font-style: normal;
       margin-top: 2rem;
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .26em;
+      font-size: .75rem;
+      letter-spacing: .1em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
     /* ───────── FAQ ───────── */
-    .faq {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--line);
-    }
-    .faq-item {
-      border-bottom: 1px solid var(--line);
-    }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    #faq .section-head { margin-bottom: 0; }
     .faq-q {
-      width: 100%;
-      padding: 1.6rem 0;
+      padding: 1.5rem 0;
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
-      gap: 2rem;
-      text-align: left;
+      gap: 1.2rem;
+      cursor: pointer;
+      list-style: none;
       transition: color .25s var(--ease);
     }
-    .faq-q:hover { color: var(--accent); }
+    .faq-q::-webkit-details-marker { display: none; }
+    .faq-q:active { color: var(--accent); transition-duration: .08s; }
+    @media (hover: hover) { .faq-q:hover { color: var(--accent); } }
     .faq-q-head {
       display: flex;
       align-items: baseline;
@@ -742,21 +823,20 @@
       min-width: 0;
     }
     .faq-q-no {
-      font-family: var(--font-mono);
-      font-size: .78rem;
-      letter-spacing: .14em;
+      flex: 0 0 2.3rem;
+      font-size: .8125rem;
+      letter-spacing: .1em;
       color: var(--accent);
-      font-variant-numeric: tabular-nums;
     }
     .faq-q-text {
       font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-      line-height: 1.45;
+      font-size: clamp(1.1rem, 1.4vw, 1.2rem);
+      line-height: 1.5;
       min-width: 0;
     }
     .faq-toggle {
-      flex-shrink: 0;
+      flex: none;
+      align-self: center;
       width: 1.2rem;
       height: 1.2rem;
       position: relative;
@@ -770,15 +850,21 @@
       width: 100%;
       height: 1px;
       background: currentColor;
-      transition: transform .3s var(--ease);
+      transition: rotate .3s var(--ease-out);
     }
-    .faq-toggle::after { transform: rotate(90deg); }
-    .faq-item[open] .faq-toggle::after { transform: rotate(0deg); }
+    .faq-toggle::after { rotate: 90deg; }
+    .faq-item[open] .faq-toggle::after { rotate: 0deg; }
+    .faq-item::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size .32s var(--ease-out), content-visibility .32s allow-discrete;
+    }
+    .faq-item[open]::details-content { block-size: auto; }
     .faq-a {
-      padding: 0 0 1.6rem 2.2rem;
-      max-width: none;
+      max-width: 48em;
+      padding: 0 0 1.6rem 3.5rem;
       color: var(--muted);
-      font-size: .92rem;
+      font-size: .9375rem;
       line-height: 1.85;
     }
 
@@ -787,114 +873,99 @@
       display: grid;
       grid-template-columns: 1.05fr .95fr;
       gap: clamp(2rem, 5vw, 4rem);
-      align-items: stretch;
+      align-items: start;
     }
     .access-info dl {
       display: grid;
       grid-template-columns: auto 1fr;
       gap: 1.1rem 2rem;
-      padding-top: 1rem;
     }
     .access-info dt {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .2em;
+      font-size: .75rem;
+      line-height: 1.7rem;
+      letter-spacing: .16em;
       text-transform: uppercase;
       color: var(--muted);
       white-space: nowrap;
     }
     .access-info dd {
-      font-size: .95rem;
+      font-size: 1rem;
       line-height: 1.7;
       font-weight: 500;
     }
-    .access-info dd .num,
-    .access-info dd time {
-      font-weight: 400;
-    }
+    .access-info dd :is(.num, time) { font-weight: 400; }
     .access-map {
-      aspect-ratio: 4 / 3;
-      background: var(--metric);
-      border: 1px solid var(--line);
       position: relative;
+      aspect-ratio: 4 / 3;
       overflow: hidden;
+      background: var(--metric);
     }
     .access-map svg { width: 100%; height: 100%; display: block; }
+    /* 字は絵と一緒に縮まないよう、上に重ねる */
+    .map-label {
+      position: absolute;
+      translate: -6px 9px;
+      font-size: .75rem;
+      line-height: 1.4;
+      letter-spacing: .06em;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .map-label.pin { translate: calc(-100% - 24px) -50%; color: var(--accent-hi); }
+    .map-label.north { translate: -50% 0; color: var(--ash); }
     .access-map-stamp {
       position: absolute;
-      left: 1rem;
-      bottom: 1rem;
-      padding: .6rem .9rem;
-      background: rgba(244,241,236,.92);
-      backdrop-filter: blur(4px);
-      font-family: var(--font-mono);
-      font-size: .68rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      border-left: 2px solid var(--accent);
+      inset: auto 0 0 auto;
+      padding: .6rem 1rem;
+      background: var(--bg);
+      font-size: .75rem;
+      letter-spacing: .14em;
     }
 
     /* ───────── FINAL CTA ───────── */
     .final-cta {
       background: var(--fg);
       color: var(--bg);
-      padding: clamp(4rem, 8vw, 6.5rem) clamp(1.2rem, 4vw, 3rem);
       text-align: center;
-      border-top: 1px solid var(--line);
-    }
-    .final-cta-inner {
-      max-width: 760px;
-      margin: 0 auto;
     }
     .final-cta h2 {
       font-family: var(--font-serif);
       font-weight: 400;
       font-size: clamp(2rem, 4.4vw, 3.4rem);
-      line-height: 1.15;
+      line-height: 1.25;
       letter-spacing: -.01em;
     }
-    .final-cta h2 .accent { color: var(--accent); }
-    .final-cta p {
+    .final-cta h2 .accent { color: var(--accent-hi); }
+    .final-cta .lead {
       margin: 1.6rem auto 0;
       max-width: 36em;
-      color: rgba(255,255,255,.65);
-      font-size: 1rem;
+      color: var(--ash);
       line-height: 1.85;
     }
     .final-cta .actions {
-      margin-top: 2.4rem;
+      margin-top: 2.2rem;
       display: flex;
       justify-content: center;
-      gap: 1rem;
+      gap: .8rem 1rem;
       flex-wrap: wrap;
     }
-    .final-cta .btn-ghost {
-      color: var(--bg);
-      border-color: rgba(255,255,255,.4);
-    }
-    .final-cta .btn-ghost:hover { background: var(--bg); color: var(--fg); border-color: var(--bg); }
-    .final-cta-fineprint {
-      margin-top: 2rem;
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.4);
+    .final-cta .btn-ghost { --fill: var(--bg); color: var(--bg); }
+    .final-cta .btn-ghost:active { color: var(--fg); }
+    @media (hover: hover) { .final-cta .btn-ghost:hover { color: var(--fg); } }
+    .final-cta .fineprint {
+      margin-top: 1.8rem;
+      font-size: .75rem;
+      letter-spacing: .14em;
+      color: var(--ash);
     }
 
     /* ───────── FOOTER ───────── */
-    footer {
-      background: var(--bg);
-      padding: 3rem clamp(1.2rem, 4vw, 3rem) 1.8rem;
-      border-top: 1px solid var(--line);
-    }
+    footer { padding: 3rem var(--edge) 1.8rem; }
     .foot-grid {
-      max-width: var(--maxw);
-      margin: 0 auto;
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 2.5rem;
-      padding-bottom: 2.4rem;
+      gap: 1.6rem 2.5rem;
+      padding-bottom: 1.6rem;
       border-bottom: 1px solid var(--line);
     }
     .foot-brand {
@@ -904,415 +975,367 @@
       margin-bottom: .8rem;
     }
     .foot-tag {
-      font-size: .85rem;
+      font-size: .9375rem;
       color: var(--muted);
       max-width: 22em;
-      line-height: 1.7;
+      line-height: 1.8;
     }
-    .foot-col h4 {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .22em;
+    .foot-col h2 {
+      font: 500 .75rem/1.8 var(--font-mono);
+      letter-spacing: .16em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 1rem;
-      font-weight: 500;
     }
-    .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: .55rem; font-size: .88rem; }
-    .foot-col a { transition: color .25s var(--ease); }
-    .foot-col a:hover { color: var(--accent); }
+    .foot-col :is(a, .sns) { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; }
+    .foot-col .sns { color: var(--muted); }
+    .foot-col a {
+      background: linear-gradient(currentColor, currentColor) 0 calc(50% + .75em) / 0 1px no-repeat;
+      transition: color .25s, background-size .3s var(--ease-out);
+    }
+    .foot-col a:active { color: var(--accent); background-size: 100% 1px; transition-duration: .08s; }
+    @media (hover: hover) { .foot-col a:hover { color: var(--accent); background-size: 100% 1px; } }
     .foot-bottom {
-      max-width: var(--maxw);
-      margin: 1.8rem auto 0;
+      margin-top: 1.4rem;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
       flex-wrap: wrap;
-      font-family: var(--font-mono);
-      font-size: .7rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
+      justify-content: space-between;
+      gap: .3rem 1.5rem;
+      font-size: .75rem;
+      letter-spacing: .08em;
       color: var(--muted);
     }
 
-    /* ───────── REVEAL ANIM ───────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity .8s var(--ease), transform .8s var(--ease);
+    /* 現れ方：文字は隠さず、節の中身がまとまって少し持ち上がるだけ */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        main > section { view-timeline: --section; }
+        main > section > * {
+          animation: rise linear both;
+          animation-timeline: --section;
+          animation-range: entry 0% entry 60%;
+        }
+      }
     }
-    .reveal.in {
-      opacity: 1;
-      transform: none;
-    }
+    @keyframes rise { from { translate: 0 24px; } }
 
-    /* ───────── MOBILE ───────── */
-    @media (max-width: 768px) {
-      header {
-        padding: .85rem clamp(.9rem, 4vw, 1.2rem);
-        gap: .8rem;
-      }
-      .brand {
-        gap: .45rem;
-        font-size: clamp(.86rem, 4vw, 1rem);
-        letter-spacing: .12em;
-      }
-      .brand-mark {
-        width: .9rem;
-        height: .9rem;
-      }
-      .header-cta { gap: 0; }
-      .header-cta .btn {
-        padding: .72rem .85rem;
-        font-size: .72rem;
-        letter-spacing: .06em;
-      }
-      .header-cta .btn .full-label { display: none; }
-      .header-cta .btn .short-label { display: inline; }
-      .header-cta .btn .arrow { display: none; }
-      nav.top ul { display: none; }
-      .header-phone { display: none !important; }
-
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 2.5rem;
-        gap: 2rem;
-      }
-      .hero h1 { font-size: clamp(2.6rem, 11vw, 3.6rem); font-weight: 400; }
-      .hero h1 .serif-it { font-weight: 400; }
-      .hero-figure { aspect-ratio: 4 / 5; }
-
-      .section-head { flex-direction: column; align-items: flex-start; gap: .6rem; }
-      .metric-head { flex-direction: column; align-items: flex-start; gap: .6rem; }
-      .faq-q {
-        align-items: flex-start;
-        gap: 1rem;
-      }
-      .faq-q-head {
-        flex-direction: column;
-        gap: .35rem;
-      }
-      .faq-a {
-        padding-left: 0;
-      }
-
+    /* ───────── 狭い画面 ───────── */
+    /* 「—」は、折れる幅では行末に残るので外す */
+    @media (max-width: 1023px) {
+      .hero-eyebrow .dash { display: none; }
+      .hero-eyebrow .dash + .ph { display: block; }
       .metric-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .hero { padding-top: 2.5rem; }
+      .section-head { flex-direction: column; gap: .5rem; }
       .monitor { grid-template-columns: 1fr; }
-      .monitor-chart { height: 160px; }
-
+      .plot { height: 170px; }
       .programs { grid-template-columns: 1fr; }
       .trainers { grid-template-columns: 1fr; gap: 2.5rem; }
+      .trainer { display: grid; grid-template-columns: 2fr 3fr; gap: 1.6rem; align-items: center; }
+      .trainer-body { padding: 0; }
+      .philosophy blockquote { font-size: clamp(1.3rem, 7vw, 1.9rem); }
+
+      .faq-q-head { flex-direction: column; gap: .3rem; }
+      .faq-q-no { flex-basis: auto; }
+      .faq-a { padding-left: 0; }
       .access { grid-template-columns: 1fr; }
-
-      .foot-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .foot-bottom { flex-direction: column; align-items: flex-start; }
+      .final-cta h2 { font-size: clamp(1.3rem, 7.2vw, 2.4rem); }
+      .foot-grid { grid-template-columns: 2fr 3fr; column-gap: 1.2rem; }
+      .foot-grid > :first-child { grid-column: 1 / -1; }
     }
-
-    @media (min-width: 769px) and (max-width: 1120px) {
-      .header-phone { display: none !important; }
+    @media (max-width: 639px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(2.4rem, 12vw, 3.8rem); }
+      .hero h1 .serif-it { font-weight: 400; }
+      .hero-figure img { aspect-ratio: 4 / 5; }
     }
-
     @media (max-width: 480px) {
       .metric-grid { grid-template-columns: 1fr; }
-      .metric-value { font-size: 2rem; }
+      .metric-cell { padding: 1.4rem; }
       .program-duration { font-size: 2rem; }
-      .hero-actions .btn { width: 100%; justify-content: center; }
-      .brand { letter-spacing: .08em; }
+      .section-head .dash { display: none; }
+      .section-head .dash + .ph { display: block; }
+      .hero-actions, .final-cta .actions { flex-direction: column; }
+      .programs-end .btn { width: 100%; }
+      .trainer { display: block; }
+      .trainer-body { padding-top: 1.1rem; }
+      .access-info dl { column-gap: 1.2rem; }
     }
 
     /* ───────── REDUCED MOTION ───────── */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation-duration: .001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .001ms !important;
-        scroll-behavior: auto !important;
+        animation: none !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0s !important;
       }
-      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
 
+<a class="skip" href="#main">本文へ</a>
+
 <header>
-  <a class="brand" href="#top" aria-label="FORGE STUDIO ホーム">
+  <a class="brand" href="#main" aria-label="FORGE STUDIO ホーム">
     <span class="brand-mark" aria-hidden="true"></span>
     <span>FORGE STUDIO</span>
   </a>
-  <nav class="top" aria-label="グローバル">
-    <ul>
-      <li><a href="#metric">METRIC</a></li>
-      <li><a href="#programs">Programs</a></li>
-      <li><a href="#trainers">Trainers</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#access">Access</a></li>
+  <nav class="site-nav" aria-label="ページ内">
+    <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <svg viewBox="0 0 18 12" width="18" height="12" aria-hidden="true"><path d="M0 2h18"/><path d="M0 10h18"/></svg>
+      <span>メニュー</span>
+    </button>
+    <ul id="site-menu" popover="auto">
+      <li><a href="#metric"><span class="no" aria-hidden="true">02</span><span>Metric</span><small>体の変化</small></a></li>
+      <li><a href="#programs"><span class="no" aria-hidden="true">03</span><span>Programs</span><small>プログラム</small></a></li>
+      <li><a href="#trainers"><span class="no" aria-hidden="true">04</span><span>Trainers</span><small>トレーナー</small></a></li>
+      <li><a href="#faq"><span class="no" aria-hidden="true">05</span><span>FAQ</span><small>よくあるご質問</small></a></li>
+      <li><a href="#access"><span class="no" aria-hidden="true">06</span><span>Access</span><small>店舗・アクセス</small></a></li>
     </ul>
   </nav>
   <div class="header-cta">
     <span class="header-phone num">03&#8209;0000&#8209;0000</span>
-    <a class="btn" href="#counseling"><span class="full-label">無料カウンセリング予約</span><span class="short-label">予約</span> <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn btn-ghost btn-sm" href="#counseling"><span><span class="lg">無料カウンセリング</span>予約</span><span class="arrow" aria-hidden="true">→</span></a>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
   <!-- ───────── HERO ───────── -->
   <section class="hero">
     <div class="hero-copy">
-      <div class="hero-eyebrow num">Vol. 02 / 2026 — PREMIUM PERSONAL TRAINING</div>
-      <h1>
-        静かに、確実に、<br>
-        <span class="serif-it">鍛え</span>直す。<br>
-        <span class="accent">12週間。</span>
-      </h1>
-      <p class="hero-lead">FORGE STUDIO は、煽らない。誇張しない。3〜6 ヶ月という有限の時間のなかで、体組成の数値だけが静かに変わっていく。鉄を打つように、毎週、確かな手応えを積み上げる premium personal training boutique。</p>
+      <p class="hero-eyebrow num"><span><span class="ph">Vol. 02 / 2026</span><span class="dash"> — </span><span class="ph">Premium Personal Training</span></span></p>
+      <h1>静かに、<br>確実に、<br><span class="serif-it">鍛え</span>直す。<br><span class="accent">12週間。</span></h1>
+      <p class="hero-lead">FORGE&nbsp;STUDIOは、<wbr>煽らない。誇張しない。<span class="nb">3〜6ヶ月</span>という<wbr>有限の<wbr>時間の<wbr>なかで、体組成の<wbr>数値だけが<wbr>静かに<wbr>変わっていく。鉄を<wbr>打つように、毎週、確かな<wbr>手応えを<wbr>積み上げる<wbr>パーソナルジム。</p>
       <div class="hero-actions">
-        <a class="btn" href="#counseling">無料カウンセリング予約 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="#counseling">無料カウンセリング予約<span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#programs">プログラムを見る</a>
       </div>
       <p class="hero-fineprint num">— SINCE 2021 / EBISU TOKYO</p>
     </div>
 
-    <figure class="hero-figure" aria-label="鋳鉄のダンベルのマクロ撮影、グレースケール">
-      <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=1200&q=80" loading="eager" alt="グレースケールで撮影された鋳鉄ダンベルのマクロ。鉄の質感と陰影が伝わる静止画。" />
-      <div class="hero-figure-stat num" role="img" aria-label="平均達成率94%">
-        <strong>94<span style="font-size:.7em">%</span></strong>
-        12週完走者の目標達成率
-      </div>
-      <figcaption class="hero-figure-stamp num">No. 01 — FORGE</figcaption>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&ar=3:4&q=75&w=800"
+           srcset="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&ar=3:4&q=75&w=480 480w, https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&ar=3:4&q=75&w=800 800w, https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&ar=3:4&q=75&w=1200 1200w"
+           sizes="(min-width: 1240px) 460px, (min-width: 640px) 38vw, 92vw" width="900" height="1200" fetchpriority="high"
+           alt="床に伸びる太いロープに焦点が合い、奥でその端を握って構える人がぼけて見える、白黒の写真" />
+      <figcaption>
+        <span class="hero-figure-stamp num">No. 01 — FORGE</span>
+        <span class="hero-figure-stat num"><strong>94<small>%</small></strong><span>12週完走者の<wbr>目標達成率</span></span>
+      </figcaption>
     </figure>
   </section>
 
   <!-- ───────── METRIC ───────── -->
-  <section class="metric-section section-full" id="metric">
-    <div class="metric-inner">
-      <div class="metric-head">
-        <h2>数値で証明する transformation。</h2>
-        <span class="section-no num">— 02 / METRIC</span>
-      </div>
-      <p class="metric-sub">顔写真の比較は載せていません。体組成計（InBody 770）が測る、4 つの指標の平均変化値だけを開示しています。直近 12 ヶ月、12 週プログラム完走者 N=128 の実測平均。</p>
-
-      <div class="metric-grid" role="list">
-        <div class="metric-cell" role="listitem">
-          <span class="metric-label">Body Fat %</span>
-          <span class="metric-value num">&minus;6.4<span class="unit">pt</span></span>
-          <span class="metric-meta num">22.1 → 15.7 / 12 weeks</span>
-        </div>
-        <div class="metric-cell" role="listitem">
-          <span class="metric-label">Lean Mass</span>
-          <span class="metric-value num">+2.1<span class="unit">kg</span></span>
-          <span class="metric-meta num">52.3 → 54.4 / +4.0%</span>
-        </div>
-        <div class="metric-cell" role="listitem">
-          <span class="metric-label">Waist</span>
-          <span class="metric-value num">&minus;7.8<span class="unit">cm</span></span>
-          <span class="metric-meta num">83.4 → 75.6 / circumference</span>
-        </div>
-        <div class="metric-cell" role="listitem">
-          <span class="metric-label">VO₂ Max</span>
-          <span class="metric-value num">+5.2<span class="unit">ml/kg/min</span></span>
-          <span class="metric-meta num">36.8 → 42.0 / cardio</span>
-        </div>
-      </div>
-
-      <div class="monitor" aria-label="12週間の体組成変化グラフ">
-        <div>
-          <p class="monitor-title num">LIVE READOUT / 12-WEEK AVERAGE</p>
-          <svg class="monitor-chart" viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="12週間にわたる体脂肪率と除脂肪量の推移を示すラインチャート">
-            <!-- grid -->
-            <g stroke="rgba(255,255,255,.06)" stroke-width="1">
-              <line x1="0" y1="40" x2="600" y2="40"/>
-              <line x1="0" y1="90" x2="600" y2="90"/>
-              <line x1="0" y1="140" x2="600" y2="140"/>
-              <line x1="0" y1="190" x2="600" y2="190"/>
-            </g>
-            <g stroke="rgba(255,255,255,.04)" stroke-width="1" stroke-dasharray="2 4">
-              <line x1="100" y1="10" x2="100" y2="210"/>
-              <line x1="200" y1="10" x2="200" y2="210"/>
-              <line x1="300" y1="10" x2="300" y2="210"/>
-              <line x1="400" y1="10" x2="400" y2="210"/>
-              <line x1="500" y1="10" x2="500" y2="210"/>
-            </g>
-            <!-- body fat % falling -->
-            <path d="M 20,55 L 70,62 L 130,75 L 200,92 L 270,110 L 340,128 L 410,148 L 480,162 L 560,175"
-                  fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- lean mass rising -->
-            <path d="M 20,140 L 70,135 L 130,128 L 200,118 L 270,108 L 340,100 L 410,92 L 480,86 L 560,80"
-                  fill="none" stroke="rgba(255,255,255,.78)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
-            <!-- data points -->
-            <g fill="#ea580c">
-              <circle cx="20" cy="55" r="3"/>
-              <circle cx="200" cy="92" r="3"/>
-              <circle cx="410" cy="148" r="3"/>
-              <circle cx="560" cy="175" r="4"/>
-            </g>
-            <!-- labels -->
-            <g fill="rgba(255,255,255,.5)" font-family="JetBrains Mono" font-size="9" letter-spacing="1">
-              <text x="20" y="208">W1</text>
-              <text x="195" y="208">W4</text>
-              <text x="395" y="208">W8</text>
-              <text x="545" y="208">W12</text>
-            </g>
-            <g fill="#ea580c" font-family="JetBrains Mono" font-size="9" font-weight="500" letter-spacing=".5">
-              <text x="20" y="40">BODY FAT %</text>
-            </g>
-            <g fill="rgba(255,255,255,.65)" font-family="JetBrains Mono" font-size="9" font-weight="400" letter-spacing=".5">
-              <text x="430" y="72">LEAN MASS</text>
-            </g>
-          </svg>
-        </div>
-        <div class="monitor-readout">
-          <div class="row"><span>SESSION</span><span>034 / 048</span></div>
-          <div class="row"><span>WEIGHT</span><span>68.2 kg <span class="pos">&minus;5.8</span></span></div>
-          <div class="row"><span>FAT MASS</span><span>10.7 kg <span class="pos">&minus;6.1</span></span></div>
-          <div class="row"><span>BMR</span><span>1,482 kcal <span class="pos">+92</span></span></div>
-          <div class="row"><span>STATUS</span><span style="color:#ea580c">ON TRACK</span></div>
-        </div>
-      </div>
-
-      <p class="metric-footnote">※ 数値は 2025/06 – 2026/05、12週プログラム完走者 128 名の平均値。個人差があります。</p>
+  <section class="metric-section" id="metric">
+    <div class="section-head">
+      <h2><span class="ph">数値で証明する、</span><span class="ph">体の変化。</span></h2>
+      <span class="section-no num">— 02 / METRIC</span>
     </div>
+    <p class="metric-sub">顔写真の<wbr>比較は<wbr>載せていません。体組成計<wbr>（InBody&nbsp;770）が<wbr>測る、4つの<wbr>指標の<wbr>平均変化値だけを<wbr>開示しています。直近12ヶ月、12週プログラム<wbr>完走者128名の<wbr>実測平均。</p>
+
+    <ul class="metric-grid">
+      <li class="metric-cell">
+        <span class="metric-label num">Body Fat % <small>体脂肪率</small></span>
+        <span class="metric-value num">&minus;6.4<span class="unit">pt</span></span>
+        <span class="metric-meta num">22.1 → 15.7 / 12 weeks</span>
+      </li>
+      <li class="metric-cell">
+        <span class="metric-label num">Lean Mass <small>除脂肪量</small></span>
+        <span class="metric-value num">+2.1<span class="unit">kg</span></span>
+        <span class="metric-meta num">55.4 → 57.5 / +3.8%</span>
+      </li>
+      <li class="metric-cell">
+        <span class="metric-label num">Waist <small>腹囲</small></span>
+        <span class="metric-value num">&minus;7.8<span class="unit">cm</span></span>
+        <span class="metric-meta num">83.4 → 75.6 / circumference</span>
+      </li>
+      <li class="metric-cell">
+        <span class="metric-label num">VO₂ Max <small>最大酸素摂取量</small></span>
+        <span class="metric-value num">+5.2<span class="unit">ml/kg/min</span></span>
+        <span class="metric-meta num">36.8 → 42.0 / cardio</span>
+      </li>
+    </ul>
+
+    <div class="monitor">
+      <div>
+        <p class="monitor-title num"><span><span class="ph">LIVE READOUT /</span> <span class="ph">12-WEEK AVERAGE</span></span></p>
+        <div class="plot">
+          <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 40H600M0 90H600M0 140H600M0 190H600" stroke="rgba(255,255,255,.08)"/>
+            <path d="M150 8V200M300 8V200M450 8V200" stroke="rgba(255,255,255,.12)" stroke-dasharray="1 5"/>
+          </svg>
+          <!-- 横は 4 等分。点は各区切りの真ん中（W1・W4・W8・W12） -->
+          <svg class="plot-lines" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="12週間の推移の線グラフ。体脂肪率は下がり続け、除脂肪量はゆるやかに上がる">
+            <path d="M75 140L117 135 167 128 225 118 275 108 325 100 375 92 445 86 525 80" stroke="rgba(255,255,255,.78)" stroke-width="2" stroke-dasharray="4 5"/>
+            <path d="M75 55L117 62 167 75 225 92 275 110 325 128 375 148 445 162 525 175" stroke="#ea580c" stroke-width="2"/>
+            <path d="M75 55h0M225 92h0M375 148h0M525 175h0" stroke="#ea580c" stroke-width="8"/>
+          </svg>
+          <span class="plot-label fat num" aria-hidden="true">Body Fat %</span>
+          <span class="plot-label lean num" aria-hidden="true">Lean Mass</span>
+        </div>
+        <div class="weeks" role="group" aria-labelledby="weeks-note">
+          <button type="button" aria-pressed="false" aria-label="W1（1週目）" data-on>W1</button>
+          <button type="button" aria-pressed="false" aria-label="W4（4週目）" data-on>W4</button>
+          <button type="button" aria-pressed="false" aria-label="W8（8週目）" data-on>W8</button>
+          <button type="button" aria-pressed="true" aria-label="W12（12週目）" data-on>W12</button>
+        </div>
+        <p class="weeks-note" id="weeks-note">週を押すと、そこまでの<wbr>変化が見られます。</p>
+      </div>
+      <div class="monitor-readout num">
+        <div class="row"><span>SESSION</span><span>024 / 024</span></div>
+        <div class="row"><span>WEIGHT</span><span>68.2 kg<span class="pos">&minus;2.9</span></span></div>
+        <div class="row"><span>FAT MASS</span><span>10.7 kg<span class="pos">&minus;5.0</span></span></div>
+        <div class="row"><span>BMR</span><span>1,612 kcal<span class="pos">+45</span></span></div>
+        <div class="row"><span>STATUS</span><span class="status">COMPLETE</span></div>
+      </div>
+    </div>
+
+    <p class="metric-footnote">※数値は<wbr>2025年6月〜2026年5月、12週プログラム<wbr>完走者128名の<wbr>平均値。個人差が<wbr>あります。</p>
   </section>
 
   <!-- ───────── PROGRAMS ───────── -->
   <section id="programs">
     <div class="section-head">
-      <h2>プログラム — 3 種のコース。</h2>
+      <h2><span class="ph">プログラム</span><span class="dash"> — </span><span class="ph">3種のコース。</span></h2>
       <span class="section-no num">— 03 / PROGRAMS</span>
     </div>
 
     <div class="programs">
 
       <article class="program">
-        <div class="program-label">
-          <span>Reshape Starter</span>
-          <span>04</span>
-        </div>
-        <h3>体型の基礎を整える。</h3>
+        <p class="program-label num"><span>Reshape Starter</span><span>01</span></p>
+        <h3><span class="ph">体型の基礎を</span><span class="ph">整える。</span></h3>
         <p class="program-duration num">12<span class="unit">weeks</span></p>
         <ul class="program-list">
-          <li>週 2 回・60 分のマンツーマン</li>
-          <li>InBody 測定 / 4 週ごと</li>
-          <li>食事ガイダンス（強い制限なし）</li>
-          <li>ウェア・タオル・水 込み</li>
+          <li>週2回・60分の<wbr>マンツーマン</li>
+          <li>InBody測定<wbr>（4週ごと）</li>
+          <li>食事ガイダンス<wbr>（強い制限なし）</li>
+          <li>ウェア・タオル・<wbr>お水込み</li>
         </ul>
         <div class="program-price">
-          <span class="program-total"><small>¥</small>328,000</span>
-          <span class="program-monthly">月々 ¥28,600 〜（12回分割）</span>
+          <p class="program-total num"><small>¥</small>328,000</p>
+          <p class="program-monthly num">月々¥27,300<wbr>（12回分割・<wbr>初回のみ¥27,700）</p>
         </div>
       </article>
 
       <article class="program featured" aria-label="Forge Core — 推奨プログラム">
-        <div class="program-label">
-          <span>Forge Core</span>
-          <span class="program-badge num">RECOMMENDED</span>
-        </div>
-        <h3>本気で変える、定番16週。</h3>
+        <p class="program-label num"><span>Forge Core</span><span class="program-badge">RECOMMENDED</span></p>
+        <h3><span class="ph">本気で変える、</span><span class="ph">定番16週。</span></h3>
         <p class="program-duration num">16<span class="unit">weeks</span></p>
         <ul class="program-list">
-          <li>週 2 回・75 分のマンツーマン</li>
-          <li>InBody 測定 / 2 週ごと</li>
-          <li>管理栄養士の食事計画（個別）</li>
-          <li>専用アプリで毎日 24h サポート</li>
-          <li>休会・延長制度 あり</li>
+          <li>週2回・75分の<wbr>マンツーマン</li>
+          <li>InBody測定<wbr>（2週ごと）</li>
+          <li>管理栄養士の<wbr>食事計画<wbr>（個別）</li>
+          <li>専用アプリで<wbr>毎日24時間サポート</li>
+          <li>休会・延長制度あり</li>
         </ul>
         <div class="program-price">
-          <span class="program-total"><small>¥</small>498,000</span>
-          <span class="program-monthly">月々 ¥41,700 〜（12回分割）</span>
+          <p class="program-total num"><small>¥</small>498,000</p>
+          <p class="program-monthly num">月々¥41,500<wbr>（12回分割）</p>
         </div>
       </article>
 
       <article class="program">
-        <div class="program-label">
-          <span>Deep Reset</span>
-          <span>06</span>
-        </div>
-        <h3>長期で生活ごと書き換える。</h3>
+        <p class="program-label num"><span>Deep Reset</span><span>03</span></p>
+        <h3><span class="ph">長期で生活ごと</span><span class="ph">書き換える。</span></h3>
         <p class="program-duration num">24<span class="unit">weeks</span></p>
         <ul class="program-list">
-          <li>週 2–3 回・75 分のマンツーマン</li>
-          <li>InBody + DEXA スキャン</li>
-          <li>専属栄養士・睡眠コーチ付帯</li>
-          <li>修了後 6 ヶ月のメンテ込み</li>
+          <li>週2〜3回・75分の<wbr>マンツーマン</li>
+          <li>InBody + DEXAスキャン</li>
+          <li>専属栄養士・<wbr>睡眠コーチ付帯</li>
+          <li>修了後6ヶ月の<wbr>メンテナンス込み</li>
         </ul>
         <div class="program-price">
-          <span class="program-total"><small>¥</small>768,000</span>
-          <span class="program-monthly">月々 ¥64,000 〜（12回分割）</span>
+          <p class="program-total num"><small>¥</small>768,000</p>
+          <p class="program-monthly num">月々¥64,000<wbr>（12回分割）</p>
         </div>
       </article>
 
     </div>
 
-    <div class="programs-cta">
-      <p>料金は税込・入会金別（¥33,000）。30 日間全額返金保証あり。まずは無料カウンセリングで、自分に合うプログラムを見つけてください。</p>
-      <a class="btn" href="#counseling">無料カウンセリング予約 <span class="arrow" aria-hidden="true">→</span></a>
+    <div class="programs-end">
+      <p>料金は<wbr>税込・<wbr>入会金別<wbr>（¥33,000）。30日間<wbr>全額返金保証あり。まずは<wbr>無料カウンセリングで、自分に<wbr>合う<wbr>プログラムを<wbr>見つけてください。</p>
+      <a class="btn" href="#counseling">無料カウンセリング予約<span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 
   <!-- ───────── TRAINERS ───────── -->
   <section id="trainers">
     <div class="section-head">
-      <h2>トレーナー — 実績と資格。</h2>
+      <h2><span class="ph">トレーナー</span><span class="dash"> — </span><span class="ph">実績と資格。</span></h2>
       <span class="section-no num">— 04 / TRAINERS</span>
     </div>
 
     <div class="trainers">
       <article class="trainer">
         <div class="trainer-img">
+          <img src="https://images.unsplash.com/photo-1738523686534-7055df5858d6?auto=format&fit=crop&crop=focalpoint&fp-x=.6&fp-y=.44&fp-z=1.15&ar=4:5&q=72&w=800"
+               srcset="https://images.unsplash.com/photo-1738523686534-7055df5858d6?auto=format&fit=crop&crop=focalpoint&fp-x=.6&fp-y=.44&fp-z=1.15&ar=4:5&q=72&w=480 480w, https://images.unsplash.com/photo-1738523686534-7055df5858d6?auto=format&fit=crop&crop=focalpoint&fp-x=.6&fp-y=.44&fp-z=1.15&ar=4:5&q=72&w=800 800w"
+               sizes="(min-width: 1240px) 360px, (min-width: 769px) 30vw, (min-width: 481px) 37vw, 90vw" width="800" height="1000" loading="lazy" decoding="async"
+               alt="脚を押し上げる会員の横に膝をつき、動きを見ているトレーナーの後ろ姿" />
           <span class="trainer-no num">T—01</span>
-          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" loading="lazy" alt="ジムでクライアントの姿勢を確認するトレーナーのモノクロ写真。" />
         </div>
-        <p class="trainer-role">Head Trainer / 共同創業者</p>
-        <h3 class="trainer-name">藤村 蓮<span class="en">Ren Fujimura</span></h3>
-        <p class="trainer-bio">NSCA-CSCS。元・大学アメフト部 S&amp;C コーチ。シニア女性から経営者層まで担当 800 名超。「無理させず、退屈もさせない」がモットー。</p>
-        <ul class="trainer-tags">
-          <li>CSCS</li>
-          <li>NASM-PES</li>
-          <li>担当 800+</li>
-        </ul>
+        <div class="trainer-body">
+          <p class="trainer-role num">Head Trainer / 共同創業者</p>
+          <h3 class="trainer-name">藤村　蓮<span class="en num">Ren Fujimura</span></h3>
+          <p class="trainer-bio">NSCA-CSCS。元・大学アメフト部<wbr>S&amp;Cコーチ。シニア女性から<wbr>経営者層まで<wbr>担当800名超。「無理させず、退屈も<wbr>させない」が<wbr>モットー。</p>
+          <ul class="trainer-tags num">
+            <li>CSCS</li>
+            <li>NASM-PES</li>
+            <li>担当800+</li>
+          </ul>
+        </div>
       </article>
 
       <article class="trainer">
         <div class="trainer-img">
+          <img src="https://images.unsplash.com/photo-1666819691716-827f78d892f3?auto=format&fit=crop&ar=4:5&q=72&w=800"
+               srcset="https://images.unsplash.com/photo-1666819691716-827f78d892f3?auto=format&fit=crop&ar=4:5&q=72&w=480 480w, https://images.unsplash.com/photo-1666819691716-827f78d892f3?auto=format&fit=crop&ar=4:5&q=72&w=800 800w"
+               sizes="(min-width: 1240px) 360px, (min-width: 769px) 30vw, (min-width: 481px) 37vw, 90vw" width="800" height="1000" loading="lazy" decoding="async"
+               alt="ごはん・豆・野菜を詰め分けた、作り置きの保存容器" />
           <span class="trainer-no num">T—02</span>
-          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80" loading="lazy" alt="ケトルベルとプレートが並ぶジムの一角を歩くトレーナーのモノクロ写真。" />
         </div>
-        <p class="trainer-role">Nutrition Lead</p>
-        <h3 class="trainer-name">高野 結衣<span class="en">Yui Takano</span></h3>
-        <p class="trainer-bio">管理栄養士。糖質制限に頼らない PFC 設計と、忙しい社会人向け作り置きメソッドが得意。産後リシェイプ担当 200 名超。</p>
-        <ul class="trainer-tags">
-          <li>管理栄養士</li>
-          <li>NSCA-CPT</li>
-          <li>産後特化</li>
-        </ul>
+        <div class="trainer-body">
+          <p class="trainer-role num">Nutrition Lead</p>
+          <h3 class="trainer-name">高野　結衣<span class="en num">Yui Takano</span></h3>
+          <p class="trainer-bio">管理栄養士。糖質制限に<wbr>頼らない<wbr>PFC設計と、忙しい<wbr>社会人向け<wbr>作り置きメソッドが<wbr>得意。産後リシェイプ<wbr>担当200名超。</p>
+          <ul class="trainer-tags num">
+            <li>管理栄養士</li>
+            <li>NSCA-CPT</li>
+            <li>産後特化</li>
+          </ul>
+        </div>
       </article>
 
       <article class="trainer">
         <div class="trainer-img">
+          <img src="https://images.unsplash.com/photo-1645005512968-0c1fe99f0093?auto=format&fit=crop&ar=4:5&q=72&w=800"
+               srcset="https://images.unsplash.com/photo-1645005512968-0c1fe99f0093?auto=format&fit=crop&ar=4:5&q=72&w=480 480w, https://images.unsplash.com/photo-1645005512968-0c1fe99f0093?auto=format&fit=crop&ar=4:5&q=72&w=800 800w"
+               sizes="(min-width: 1240px) 360px, (min-width: 769px) 30vw, (min-width: 481px) 37vw, 90vw" width="800" height="1000" loading="lazy" decoding="async"
+               alt="両手で肩を支え、関節の動きを確かめている手元" />
           <span class="trainer-no num">T—03</span>
-          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=80" loading="lazy" alt="バーベルを構える人物のシルエット、グレースケールの写真。" />
         </div>
-        <p class="trainer-role">Performance Trainer</p>
-        <h3 class="trainer-name">小坂 直<span class="en">Nao Kosaka</span></h3>
-        <p class="trainer-bio">理学療法士 + JATI-ATI。腰痛・膝痛など既往歴を抱えるクライアント担当。可動域と痛みの評価から再設計する、安全寄りのアプローチ。</p>
-        <ul class="trainer-tags">
-          <li>理学療法士</li>
-          <li>JATI-ATI</li>
-          <li>傷害復帰</li>
-        </ul>
+        <div class="trainer-body">
+          <p class="trainer-role num">Performance Trainer</p>
+          <h3 class="trainer-name">小坂　直<span class="en num">Nao Kosaka</span></h3>
+          <p class="trainer-bio">理学療法士、JATI-ATI。腰痛・<wbr>膝痛など<wbr>既往歴を<wbr>抱える<wbr>クライアント担当。可動域と<wbr>痛みの<wbr>評価から<wbr>再設計する、安全寄りの<wbr>アプローチ。</p>
+          <ul class="trainer-tags num">
+            <li>理学療法士</li>
+            <li>JATI-ATI</li>
+            <li>傷害復帰</li>
+          </ul>
+        </div>
       </article>
     </div>
   </section>
 
   <!-- ───────── PHILOSOPHY ───────── -->
   <section class="philosophy">
-    <blockquote>
-      “ 派手な数字ではなく、<br>
-      <span class="accent">続けられる仕組み</span>を渡す。<br>
-      鉄は静かに、しかし確実に形を変える。 ”
-    </blockquote>
-    <cite>— FORGE STUDIO / Founding Principle</cite>
+    <blockquote>“<span class="ph">派手な数字ではなく、</span><br><span class="ph"><span class="accent">続けられる仕組み</span>を渡す。</span><br><span class="ph">鉄は静かに、しかし確実に</span><span class="ph">形を変える。”</span></blockquote>
+    <cite class="num">— FORGE STUDIO / Founding Principle</cite>
   </section>
 
   <!-- ───────── FAQ ───────── -->
@@ -1323,70 +1346,70 @@
     </div>
 
     <div class="faq">
-      <details class="faq-item">
+      <details class="faq-item" name="faq">
         <summary class="faq-q">
           <span class="faq-q-head">
             <span class="faq-q-no num">Q.01</span>
-            <span class="faq-q-text">糖質を完全に抜く必要はありますか？</span>
+            <span class="faq-q-text">糖質を<wbr>完全に<wbr>抜く<wbr>必要は<wbr>ありますか？</span>
           </span>
           <span class="faq-toggle" aria-hidden="true"></span>
         </summary>
-        <p class="faq-a">いいえ。FORGE STUDIO は極端な糖質制限を行いません。PFC バランスを個別に算出し、外食やコンビニも許容範囲で組み込みます。長期で続かない食事プランは、長期で結果も残らないと考えています。</p>
+        <p class="faq-a">いいえ。FORGE&nbsp;STUDIOは<wbr>極端な<wbr>糖質制限を<wbr>行いません。PFCバランスを<wbr>個別に<wbr>算出し、外食や<wbr>コンビニも<wbr>許容範囲で<wbr>組み込みます。長期で<wbr>続かない<wbr>食事プランは、長期で<wbr>結果も<wbr>残らないと<wbr>考えています。</p>
       </details>
 
-      <details class="faq-item">
+      <details class="faq-item" name="faq">
         <summary class="faq-q">
           <span class="faq-q-head">
             <span class="faq-q-no num">Q.02</span>
-            <span class="faq-q-text">運動経験がまったくなくても大丈夫ですか？</span>
+            <span class="faq-q-text">運動経験が<wbr>まったく<wbr>なくても<wbr>大丈夫ですか？</span>
           </span>
           <span class="faq-toggle" aria-hidden="true"></span>
         </summary>
-        <p class="faq-a">問題ありません。会員の 6 割は運動歴ゼロからのスタートです。初週は可動域評価とフォーム習得のみで、負荷をかけません。痛みや既往歴がある場合は理学療法士資格を持つトレーナーが担当します。</p>
+        <p class="faq-a">問題ありません。会員の<wbr>6割は<wbr>運動歴ゼロからの<wbr>スタートです。初週は<wbr>可動域評価と<wbr>フォーム習得のみで、負荷を<wbr>かけません。痛みや<wbr>既往歴が<wbr>ある場合は<wbr>理学療法士資格を<wbr>持つ<wbr>トレーナーが<wbr>担当します。</p>
       </details>
 
-      <details class="faq-item">
+      <details class="faq-item" name="faq">
         <summary class="faq-q">
           <span class="faq-q-head">
             <span class="faq-q-no num">Q.03</span>
-            <span class="faq-q-text">途中で続けられなくなったら返金できますか？</span>
+            <span class="faq-q-text">途中で<wbr>続けられなく<wbr>なったら<wbr>返金できますか？</span>
           </span>
           <span class="faq-toggle" aria-hidden="true"></span>
         </summary>
-        <p class="faq-a">入会から 30 日以内であれば、理由を問わず全額返金いたします。31 日目以降は、残回数に応じた日割り返金にも対応しています。長期休会（最長 6 ヶ月）も無料で利用できます。</p>
+        <p class="faq-a">入会から<wbr>30日以内であれば、理由を<wbr>問わず<wbr>全額返金いたします。31日目以降は、受けていない<wbr>回数の分を<wbr>返金します。長期休会<wbr>（最長6ヶ月）も<wbr>無料で<wbr>利用できます。</p>
       </details>
 
-      <details class="faq-item">
+      <details class="faq-item" name="faq">
         <summary class="faq-q">
           <span class="faq-q-head">
             <span class="faq-q-no num">Q.04</span>
-            <span class="faq-q-text">出張や転勤が多くても通えますか？</span>
+            <span class="faq-q-text">出張や<wbr>転勤が<wbr>多くても<wbr>通えますか？</span>
           </span>
           <span class="faq-toggle" aria-hidden="true"></span>
         </summary>
-        <p class="faq-a">出張中はオンラインセッション（25 分）に振り替え可能です。専用アプリで毎日の食事写真をトレーナーがレビューしますので、対面が難しい期間も伴走できます。</p>
+        <p class="faq-a">出張中は<wbr>オンラインセッション<wbr>（25分）に<wbr>振り替え可能です。専用アプリで<wbr>毎日の<wbr>食事写真を<wbr>トレーナーが<wbr>レビューしますので、対面が<wbr>難しい<wbr>期間も<wbr>伴走できます。</p>
       </details>
 
-      <details class="faq-item">
+      <details class="faq-item" name="faq">
         <summary class="faq-q">
           <span class="faq-q-head">
             <span class="faq-q-no num">Q.05</span>
-            <span class="faq-q-text">ビフォーアフター写真は撮影されますか？</span>
+            <span class="faq-q-text">ビフォーアフター写真は<wbr>撮影されますか？</span>
           </span>
           <span class="faq-toggle" aria-hidden="true"></span>
         </summary>
-        <p class="faq-a">撮影は任意です。FORGE STUDIO は顔写真を用いた広告を行いません。記録目的の体組成測定（InBody）が中心で、写真の有無は会員のご希望に従います。</p>
+        <p class="faq-a">撮影は<wbr>任意です。FORGE&nbsp;STUDIOは<wbr>顔写真を<wbr>用いた<wbr>広告を<wbr>行いません。記録目的の<wbr>体組成測定<wbr>（InBody）が<wbr>中心で、写真の<wbr>有無は<wbr>会員の<wbr>ご希望に<wbr>従います。</p>
       </details>
 
-      <details class="faq-item">
+      <details class="faq-item" name="faq">
         <summary class="faq-q">
           <span class="faq-q-head">
             <span class="faq-q-no num">Q.06</span>
-            <span class="faq-q-text">プログラム終了後はどうなりますか？</span>
+            <span class="faq-q-text">プログラム終了後は<wbr>どうなりますか？</span>
           </span>
           <span class="faq-toggle" aria-hidden="true"></span>
         </summary>
-        <p class="faq-a">維持を目的とした月 2 回のメンテナンスプラン（¥19,800 / 月）をご用意しています。Deep Reset 修了者は最初の 6 ヶ月が含まれます。リバウンドは「終わり方」の設計で防げる、と考えています。</p>
+        <p class="faq-a">維持を<wbr>目的とした<wbr>月2回の<wbr>メンテナンスプラン<wbr>（¥19,800／月）を<wbr>ご用意しています。Deep&nbsp;Reset修了者は<wbr>最初の<wbr>6ヶ月が<wbr>含まれます。リバウンドは<wbr>「終わり方」の<wbr>設計で<wbr>防げる、と<wbr>考えています。</p>
       </details>
     </div>
   </section>
@@ -1401,113 +1424,91 @@
     <div class="access">
       <div class="access-info">
         <dl>
-          <dt>Address</dt>
-          <dd>東京都渋谷区恵比寿 2&minus;14&minus;8 / FORGE BLDG. 3F</dd>
-          <dt>Hours</dt>
-          <dd><time>07:00</time> – <time>23:00</time> / 完全予約制 / 年中無休（年末年始除く）</dd>
-          <dt>Access</dt>
-          <dd>JR・東京メトロ「恵比寿」駅 東口より徒歩 <span class="num">5</span> 分<br>東京メトロ日比谷線「広尾」駅 1 番出口より徒歩 <span class="num">9</span> 分</dd>
-          <dt>Contact</dt>
-          <dd><span class="num">03&#8209;0000&#8209;0000</span><br>hello@forge-studio.example</dd>
-          <dt>Booking</dt>
-          <dd>無料カウンセリング所要 <span class="num">60</span> 分。ウェア・シャワー設備完備、手ぶらでお越しいただけます。</dd>
+          <dt class="num">Address</dt>
+          <dd>東京都<wbr>渋谷区<wbr>恵比寿2&#8209;14&#8209;8<br>FORGE BLDG. 3F</dd>
+          <dt class="num">Hours</dt>
+          <dd><time>07:00</time>〜<time>23:00</time><br>完全予約制・<wbr>年中無休<wbr>（年末年始を除く）</dd>
+          <dt class="num">Access</dt>
+          <dd>JR・東京メトロ<wbr>「恵比寿」駅<wbr>東口より<wbr>徒歩<span class="num">5</span>分<br>東京メトロ<wbr>日比谷線<wbr>「広尾」駅<wbr>1番出口より<wbr>徒歩<span class="num">9</span>分</dd>
+          <dt class="num">Contact</dt>
+          <dd><span class="num">03&#8209;0000&#8209;0000</span><br>hello@<wbr>forge-studio.example</dd>
+          <dt class="num">Booking</dt>
+          <dd>無料カウンセリングは<wbr>所要<span class="num">60</span>分。ウェア・<wbr>シャワー設備完備、手ぶらで<wbr>お越しいただけます。</dd>
         </dl>
       </div>
 
-      <div class="access-map" aria-hidden="true">
-        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="300" fill="#1a1a1d"/>
+      <div class="access-map num" aria-hidden="true">
+        <svg viewBox="0 0 400 300">
           <!-- street grid -->
-          <g stroke="rgba(255,255,255,.08)" stroke-width="1">
-            <line x1="0" y1="60" x2="400" y2="60"/>
-            <line x1="0" y1="120" x2="400" y2="120"/>
-            <line x1="0" y1="180" x2="400" y2="180"/>
-            <line x1="0" y1="240" x2="400" y2="240"/>
-            <line x1="80" y1="0" x2="80" y2="300"/>
-            <line x1="160" y1="0" x2="160" y2="300"/>
-            <line x1="240" y1="0" x2="240" y2="300"/>
-            <line x1="320" y1="0" x2="320" y2="300"/>
-          </g>
+          <path d="M0 60H400M0 120H400M0 180H400M0 240H400M80 0V300M160 0V300M240 0V300M320 0V300" fill="none" stroke="rgba(255,255,255,.08)"/>
           <!-- main avenue diagonal -->
-          <path d="M 0 280 L 400 80" stroke="rgba(234,88,12,.22)" stroke-width="14" fill="none" stroke-linecap="round"/>
-          <path d="M 0 280 L 400 80" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-dasharray="4 6" fill="none"/>
+          <path d="M0 280L400 80" fill="none" stroke="rgba(234,88,12,.22)" stroke-width="14"/>
+          <path d="M0 280L400 80" fill="none" stroke="rgba(255,255,255,.45)" stroke-dasharray="4 6"/>
           <!-- station -->
-          <g transform="translate(60 240)">
-            <circle r="6" fill="#fff"/>
-            <text x="14" y="4" fill="#fff" font-family="JetBrains Mono" font-size="9" letter-spacing="1">EBISU STA.</text>
-          </g>
+          <circle cx="60" cy="250" r="6" fill="#fff"/>
           <!-- studio pin -->
-          <g transform="translate(240 130)">
-            <circle r="14" fill="rgba(234,88,12,.18)"/>
-            <circle r="8" fill="#ea580c"/>
-            <circle r="3" fill="#fff"/>
-            <text x="18" y="4" fill="#ea580c" font-family="JetBrains Mono" font-size="10" font-weight="500" letter-spacing="1">FORGE STUDIO</text>
-            <text x="18" y="18" fill="rgba(255,255,255,.6)" font-family="JetBrains Mono" font-size="8" letter-spacing="1">3F</text>
-          </g>
+          <circle cx="240" cy="130" r="14" fill="rgba(234,88,12,.18)"/>
+          <circle cx="240" cy="130" r="8" fill="#ea580c"/>
+          <circle cx="240" cy="130" r="3" fill="#fff"/>
           <!-- compass -->
-          <g transform="translate(360 30)" fill="rgba(255,255,255,.5)" font-family="JetBrains Mono" font-size="9">
-            <text x="-3" y="-6">N</text>
-            <line x1="0" y1="-4" x2="0" y2="14" stroke="rgba(255,255,255,.5)"/>
-            <polygon points="0,-4 -3,2 3,2" fill="#ea580c"/>
-          </g>
+          <path d="M360 44V26" stroke="rgba(255,255,255,.5)"/>
+          <path d="M360 22l-4 8h8z" fill="#ea580c"/>
         </svg>
+        <span class="map-label" style="left:15%;top:83.3%">EBISU STA.</span>
+        <span class="map-label pin" style="left:60%;top:43.3%">FORGE STUDIO</span>
+        <span class="map-label north" style="left:90%;top:15.5%">N</span>
         <span class="access-map-stamp">EBISU / 3F</span>
       </div>
     </div>
   </section>
 
-</main>
-
-<!-- ───────── FINAL CTA ───────── -->
-<section class="final-cta" id="counseling">
-  <div class="final-cta-inner">
-    <h2>まずは、<span class="accent">60 分</span>の<br>無料カウンセリングから。</h2>
-    <p>体組成測定、生活と目的のヒアリング、3 種のプログラム比較。勧誘はありません。「やらない」という結論で帰っていただいても構いません。判断材料を持ち帰ってください。</p>
+  <!-- ───────── FINAL CTA ───────── -->
+  <section class="final-cta" id="counseling">
+    <h2>まずは、<span class="accent">60分</span>の<br>無料カウンセリングから。</h2>
+    <p class="lead">体組成測定、<wbr>生活と<wbr>目的の<wbr>ヒアリング、3種の<wbr>プログラム比較。勧誘は<wbr>ありません。「やらない」と<wbr>いう<wbr>結論で<wbr>帰っていただいても<wbr>構いません。判断材料を<wbr>持ち帰ってください。</p>
     <div class="actions">
-      <a class="btn" href="#">予約フォームへ <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href="mailto:hello@forge-studio.example">メールで予約する<span class="arrow" aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="tel:0300000000">電話で予約する</a>
     </div>
-    <p class="final-cta-fineprint num">— FREE / 60 MIN / NO HARD-SELL</p>
-  </div>
-</section>
+    <p class="fineprint num">— FREE / 60 MIN / NO HARD-SELL</p>
+  </section>
+
+</main>
 
 <footer>
   <div class="foot-grid">
     <div>
       <p class="foot-brand">FORGE STUDIO</p>
-      <p class="foot-tag">煽らず、数値で示す。3〜6 ヶ月の有限の時間で、静かに体を鍛え直す premium personal training boutique。</p>
+      <p class="foot-tag">煽らず、数値で<wbr>示す。<span class="nb">3〜6ヶ月</span>の<wbr>有限の<wbr>時間で、静かに<wbr>体を<wbr>鍛え直す<wbr>パーソナルジム。</p>
     </div>
     <div class="foot-col">
-      <h4>Studio</h4>
+      <h2>Studio</h2>
       <ul>
-        <li><a href="#metric">METRIC</a></li>
+        <li><a href="#metric">Metric</a></li>
         <li><a href="#programs">Programs</a></li>
         <li><a href="#trainers">Trainers</a></li>
         <li><a href="#access">Access</a></li>
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Contact</h4>
+      <h2>Contact</h2>
       <ul>
         <li><a href="#counseling">無料カウンセリング</a></li>
-        <li><a href="#">採用情報</a></li>
-        <li><a href="#">Instagram</a></li>
-        <li><a href="#">note</a></li>
+        <li><a href="#access">採用のお問い合わせ</a></li>
+        <li><span class="sns">Instagram・note</span></li>
       </ul>
     </div>
   </div>
-  <div class="foot-bottom">
-    <span>© 2026 FORGE STUDIO — 架空ブランド / Fictional</span>
+  <p class="foot-bottom num">
+    <span><span class="ph">© 2026 FORGE STUDIO</span> <span class="ph">— 架空ブランド / Fictional</span></span>
     <span>For design study by torifo</span>
-  </div>
+  </p>
 </footer>
 
 <script>
-  // Keep the hero visual intact even if the remote photo CDN fails.
+  // 写真が届かなくても、最初の画面の絵を保つ
   (function () {
     const heroImage = document.querySelector('.hero-figure img');
-    if (!heroImage) return;
-
     const fallback = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
         <defs>
@@ -1534,45 +1535,46 @@
         </g>
       </svg>
     `);
-
     heroImage.addEventListener('error', () => {
-      if (heroImage.dataset.fallbackApplied) return;
-      heroImage.dataset.fallbackApplied = 'true';
       heroImage.classList.add('is-fallback');
+      heroImage.removeAttribute('srcset');
       heroImage.src = fallback;
-    });
+    }, { once: true });
   })();
 
-  // Reveal on scroll (respects prefers-reduced-motion via the CSS query)
+  // メニュー：行き先を選んだとき・横並びの幅に広げたときに閉じる
   (function () {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const targets = document.querySelectorAll('section, .program, .trainer, .metric-cell');
-    targets.forEach(t => t.classList.add('reveal'));
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      targets.forEach(t => t.classList.add('in'));
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
-    targets.forEach(t => io.observe(t));
+    const menu = document.getElementById('site-menu');
+    const close = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+    menu.addEventListener('click', e => { if (e.target.closest('a')) close(); });
+    matchMedia('(min-width: 1024px)').addEventListener('change', close);
   })();
 
-  // Single-open behaviour for FAQ
+  // 12 週間の進み方：区切りが順に満ちる動き（手本は UI Moments の Strength Meter、MIT）
   (function () {
-    const items = document.querySelectorAll('.faq-item');
-    items.forEach(item => {
-      item.addEventListener('toggle', () => {
-        if (item.open) {
-          items.forEach(other => { if (other !== item) other.open = false; });
-        }
+    const monitor = document.querySelector('.monitor');
+    const weeks = [...monitor.querySelectorAll('.weeks button')];
+    let level = weeks.length;
+    const show = next => {
+      weeks.forEach((week, i) => {
+        // 増えるときは左から、減るときは右から
+        week.style.setProperty('--d', Math.max(0, next > level ? i - level : level - 1 - i));
+        week.toggleAttribute('data-on', i < next);
+        week.setAttribute('aria-pressed', i === next - 1);
       });
-    });
+      monitor.style.setProperty('--lv', next);
+      level = next;
+    };
+    weeks.forEach((week, i) => week.addEventListener('click', () => show(i + 1)));
+
+    // まだ画面の下にあるときだけ空にして、見えたら満たす。隠すのは線だけで、文字は隠さない
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || monitor.getBoundingClientRect().top < innerHeight) return;
+    show(0);
+    new IntersectionObserver(([entry], io) => {
+      if (!entry.isIntersecting) return;
+      show(weeks.length);
+      io.disconnect();
+    }, { rootMargin: '100000px 0px -30% 0px' }).observe(monitor.querySelector('.plot'));
   })();
 </script>
 

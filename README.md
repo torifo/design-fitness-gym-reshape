@@ -11,15 +11,15 @@ RIZAP 的な「赤×黒×顔出しビフォーアフター」の煽り訴求の�
 体組成 metric（体脂肪率・除脂肪量・周径囲・VO₂ Max）の透明な開示によって
 3〜6 ヶ月の transformation を証明する premium personal training boutique を演出している。
 
-- **配色** — Carbon Black `#0e0e10` × Bone White `#f4f1ec` × Ember Orange `#c2410c`
+- **配色** — Carbon Black `#0e0e10` × Bone White `#f4f1ec` × Ember Orange。橙は 3 段で、塗りと生成りの上の文字は `#c2410c`、黒の上の文字と線は `#ea580c`、触れたときの塗りは `#9a3412`
 - **書体** — Inter Tight（欧文 sans）/ Fraunces（欧文 serif）/ Shippori Mincho B1（和文 serif）/ Noto Sans JP（和文 sans）/ JetBrains Mono（数値）
-- **写真** — グレースケール統一、鉄・汗・器具のマクロ（Unsplash）
-- **CTA** — Ember Orange に唯一の彩度を集約し、「無料カウンセリング予約」に集約
+- **写真** — グレースケール統一。最初の写真は器具（ロープ）のマクロ、トレーナーの欄は顔ではなく付き添う後ろ姿・作り置き・肩を確かめる手元（Unsplash）
+- **CTA** — Ember Orange に唯一の彩度を集約し、「無料カウンセリング予約」に集約。塗りのボタンは 1 画面に 1 つで、頭の帯は枠線のボタン
 
 ## セクション構成
 
-1. **Hero** — 静止画的な決意のコピー＋鉄のマクロ写真＋達成率 94% の単一数値
-2. **METRIC** — InBody 実測平均値 4 指標 + モニタ風 SVG ラインチャート（FR-02 / FR-07）
+1. **Hero** — 静止画的な決意のコピー＋器具のマクロ写真＋達成率 94% の単一数値
+2. **METRIC** — InBody 実測平均値 4 指標 + モニタ風 SVG ラインチャート。目盛りの週を押すと、そこまでの変化が見られる（FR-02 / FR-07）
 3. **Programs** — 12週 / 16週 / 24週の 3 プラン比較・総額・分割例明記（FR-03 / FR-04）
 4. **Trainers** — 3 名の経歴・資格・担当領域カード（FR-05）
 5. **Philosophy** — Fraunces italic で短い founding principle
@@ -33,9 +33,9 @@ RIZAP 的な「赤×黒×顔出しビフォーアフター」の煽り訴求の�
 
 - Pure HTML + CSS + Vanilla JS（ビルドステップなし）
 - シングルファイル `index.html`
-- Google Fonts （preconnect 付き）
-- IntersectionObserver でスクロール reveal、`prefers-reduced-motion` 完全対応
-- Mobile-first / 768px 以下で 1 カラム化（FR-10）
+- Google Fonts（使う太さだけを読み、届く前から描き始める）
+- 節の現れ方は CSS の `view()` で 24px 持ち上がるだけ（文字は隠さない）、`prefers-reduced-motion` 完全対応
+- 768px 以下で 1 カラム化（ヒーローは 639px 以下）、1024px 未満はメニューを `popover` で開く（FR-10）
 
 ## デプロイ
 
